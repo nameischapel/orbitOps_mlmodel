@@ -1,0 +1,16 @@
+version: "3.8"
+services:
+  api:
+    build: .
+    image: exo-predictor:latest
+    container_name: exo_predictor
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models   # mount local models folder
+      - ./app.py:/app/app.py   # mount code for rapid iteration (optional)
+    environment:
+      - MODEL_PATH=/app/models/xgb_model.pkl
+      - ENCODER_PATH=/app/models/encoder.pkl
+      - XTEST_PATH=/app/models/X_test.pkl
+      - YTEST_PATH=/app/models/y_test.pkl
